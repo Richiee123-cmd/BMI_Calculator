@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMI Calculator</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      background: linear-gradient(-45deg, #43cea2, #185a9d, #fbc2eb, #a6c1ee);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      padding: 20px;
+    }
+
+    @keyframes gradientBG {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    /* Logo styling */
+    .logo {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .logo img {
+      max-width: 250px;
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 50%;
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.6),
+        0 0 60px rgba(255, 255, 255, 0.4);
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      0% {
+        box-shadow: 0 0 20px #43cea2, 0 0 40px #43cea2, 0 0 60px #43cea2;
+      }
+
+      100% {
+        box-shadow: 0 0 30px #43cea2, 0 0 60px #43cea2, 0 0 90px #43cea2;
+      }
+    }
+
+    /* BMI Box - Glassmorphic */
+    .box {
+      display: flex;
+      width: 1100px;
+      max-width: 95%;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(15px);
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+
+    .box:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Left & Right images */
+    .left,
+    .rightImg {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .left img,
+    .rightImg img {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 20px;
+      object-fit: cover;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      height: 600px;
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+
+    .left img:hover,
+    .rightImg img:hover {
+      transform: scale(1.08) rotate(-1deg);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Middle form */
+    .center {
+      flex: 1.5;
+      padding: 40px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 25px;
+      color: #fff;
+      text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    .content {
+      padding: 10px 0;
+    }
+
+    .input,
+    .inputH,
+    .inputW,
+    .gender {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(5px);
+    }
+
+    .input:hover,
+    .inputH:hover,
+    .inputW:hover,
+    .gender:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 18px;
+      color: #fff;
+    }
+
+    input[type="number"],
+    input[type="text"] {
+      border: none;
+      border-bottom: 2px solid #fff;
+      width: 130px;
+      text-align: center;
+      font-size: 20px;
+      outline: none;
+      background: transparent;
+      color: #fff;
+      transition: all 0.3s ease;
+    }
+
+    input[type="number"]:focus,
+    input[type="text"]:focus {
+      border-bottom: 3px solid #43cea2;
+      box-shadow: 0 4px 15px rgba(66, 206, 162, 0.5);
+    }
+
+    .gender {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .gender label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: color 0.3s;
+      color: #fff;
+    }
+
+    .gender label:hover {
+      color: #43cea2;
+    }
+
+    button.calculate {
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(135deg, #43cea2, #185a9d);
+      font-size: 18px;
+      font-weight: 600;
+      border-radius: 35px;
+      padding: 12px 40px;
+      border: none;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    button.calculate:hover {
+      background: linear-gradient(135deg, #185a9d, #43cea2);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    .result {
+      padding: 20px 10px;
+    }
+
+    #result {
+      font-size: 44px;
+      font-weight: 900;
+      color: #fff;
+      background: linear-gradient(135deg, #43cea2, #185a9d, #fbc2eb);
+      background-size: 300% 300%;
+      animation: resultGradient 4s ease infinite;
+      display: inline-block;
+      padding: 15px 45px;
+      border-radius: 50px;
+      margin-bottom: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    @keyframes resultGradient {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .comment {
+      display: none;
+      border: dashed 2px #fff;
+      border-radius: 12px;
+      padding: 12px;
+      font-weight: 600;
+      color: #fff;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Logo Above -->
+  <div class="logo">
+    <img src="https://tse4.mm.bing.net/th/id/OIP.hwgVoQlYSfqAVcOVcgzH6QHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Logo">
+  </div>
+
+  <div class="box">
+    <!-- Left side image -->
+    <div class="left">
+      <img src="https://img.freepik.com/premium-photo/front-view-fit-man-training-cartoon_1124848-126189.jpg" alt="BMI Left Image">
+    </div>
+
+    <!-- Center form -->
+    <div class="center">
+      <h1>BMI Calculator</h1>
+      <div class="content">
+        <div class="input">
+          <label for="age">Age</label>
+          <input type="number" id="age" placeholder="Age" required>
+        </div>
+        <div class="gender">
+          <label><input type="radio" id="male" name="gender" value="male"> Male</label>
+          <label><input type="radio" id="female" name="gender" value="female"> Female</label>
+        </div>
+        <div class="inputH">
+          <label for="height">Height (cm)</label>
+          <input type="number" id="height" placeholder="cm" required>
+        </div>
+        <div class="inputW">
+          <label for="weight">Weight (kg)</label>
+          <input type="number" id="weight" placeholder="kg" required>
+        </div>
+        <button class="calculate" onclick="calculate()">Calculate BMI</button>
+      </div>
+      <div class="result">
+        <p>Your BMI is:</p>
+        <div id="result">00.00</div>
+        <p class="comment"></p>
+      </div>
+    </div>
+
+    <!-- Right side image -->
+    <div class="rightImg">
+      <img src="https://thumbs.dreamstime.com/z/fitness-woman-dumbbells-cartoon-vector-illustration-graphic-design-fitness-woman-cartoon-135434506.jpg" alt="BMI Right Image">
+    </div>
+  </div>
+
+  <script src="iindex.js"></script>
+</body>
+
+</html>
